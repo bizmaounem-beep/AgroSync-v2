@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  agrosync:
+    build: .
+    container_name: agrosync-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - JWT_SECRET=your_secure_random_jwt_secret_key_here
+    volumes:
+      - ./prod.db:/app/prod.db
+      - ./uploads:/app/uploads
+      - ./archives:/app/archives
